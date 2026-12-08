@@ -483,9 +483,12 @@ $(function()
 		{
 			if ( in_array( $infoField[ 'field_type' ], [ 'text', 'notes' ] ) )
 			{
-				$annotation = \Form::replaceIfActionTag( $infoField[ 'field_annotation' ],
+				$annotation = str_replace( chr(1), '', $infoField[ 'field_annotation' ] );
+				$annotation = str_replace( '$', chr(1), $annotation );
+				$annotation = \Form::replaceIfActionTag( $annotation,
 				                                         $this->getProjectId(), $record,
 				                                         $eventID, $instrument, $instance );
+				$annotation = str_replace( chr(1), '$', $annotation );
 				$hasRegex = false;
 				$fieldRegex = '';
 				if ( $allowedRegex )

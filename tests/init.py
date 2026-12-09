@@ -4,7 +4,9 @@ import pytest
 import time
 import json
 from selenium import webdriver
+from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
 
@@ -33,7 +35,7 @@ class Test_init:
     self.driver.find_element(By.LINK_TEXT, "My Projects").click()
     self.driver.find_element(By.LINK_TEXT, "New Project").click()
     self.driver.find_element(By.ID, "app_title").send_keys("Validation Tweaker Test")
-    self.driver.find_element(By.ID, "purpose").find_element(By.XPATH, "//option[. = 'Practice / Just for fun']").click()
+    self.driver.find_element(By.ID, "purpose").find_element(By.XPATH, "(descendant::option)[. = 'Practice / Just for fun']").click()
     self.driver.find_element(By.ID, "project_template_radio1").click()
     self.driver.find_element(By.CSS_SELECTOR, "input[name=\"copyof\"][value=\"9\"]").click()
     self.driver.find_element(By.CSS_SELECTOR, ".btn-primaryrc").click()

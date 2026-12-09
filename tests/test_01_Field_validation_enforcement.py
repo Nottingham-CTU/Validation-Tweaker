@@ -4,7 +4,9 @@ import pytest
 import time
 import json
 from selenium import webdriver
+from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
 
@@ -74,15 +76,15 @@ class Test_01_Field_validation_enforcement:
     self.driver.execute_script("//SETDESC:Click into another field")
     self.driver.find_element(By.NAME, "weight").click()
     self.driver.execute_script("//SETDESC:Assert alert displayed")
-    self.driver.find_element(By.XPATH, "//div[contains(@class,'simpleDialog') and contains(text(),'value you provided')]").send_keys("SAVESCREENSHOT")
-    assert len(self.driver.find_elements(By.XPATH, "//div[contains(@class,'simpleDialog') and contains(text(),'value you provided')]")) > 0
-    self.driver.find_element(By.XPATH, "//div[contains(@class,'simpleDialog') and contains(text(),'value you provided')]/..//button[contains(@class,'close-button')]").click()
+    self.driver.find_element(By.XPATH, "//div[contains(@class,'simpleDialog') and (contains(text(),'value you provided') or contains(text(),'value in the allowed range'))]").send_keys("SAVESCREENSHOT")
+    assert len(self.driver.find_elements(By.XPATH, "//div[contains(@class,'simpleDialog') and (contains(text(),'value you provided') or contains(text(),'value in the allowed range'))]")) > 0
+    self.driver.find_element(By.XPATH, "//div[contains(@class,'simpleDialog') and (contains(text(),'value you provided') or contains(text(),'value in the allowed range'))]/..//button[contains(@class,'close-button')]").click()
     self.driver.execute_script("//SETDESC:Click back into other field")
     self.driver.find_element(By.NAME, "weight").click()
     self.driver.execute_script("//SETDESC:Assert alert displayed")
-    self.driver.find_element(By.XPATH, "//div[contains(@class,'simpleDialog') and contains(text(),'value you provided')]").send_keys("SAVESCREENSHOT")
-    assert len(self.driver.find_elements(By.XPATH, "//div[contains(@class,'simpleDialog') and contains(text(),'value you provided')]")) > 0
-    self.driver.find_element(By.XPATH, "//div[contains(@class,'simpleDialog') and contains(text(),'value you provided')]/..//button[contains(@class,'close-button')]").click()
+    self.driver.find_element(By.XPATH, "//div[contains(@class,'simpleDialog') and (contains(text(),'value you provided') or contains(text(),'value in the allowed range'))]").send_keys("SAVESCREENSHOT")
+    assert len(self.driver.find_elements(By.XPATH, "//div[contains(@class,'simpleDialog') and (contains(text(),'value you provided') or contains(text(),'value in the allowed range'))]")) > 0
+    self.driver.find_element(By.XPATH, "//div[contains(@class,'simpleDialog') and (contains(text(),'value you provided') or contains(text(),'value in the allowed range'))]/..//button[contains(@class,'close-button')]").click()
     self.driver.execute_script("//SAVEDESC:Go back to previous page")
     self.driver.execute_script("window.history.back()")
     WebDriverWait(self.driver, 30).until(expected_conditions.presence_of_element_located((By.ID, "south")))

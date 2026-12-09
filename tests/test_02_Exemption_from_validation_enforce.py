@@ -4,7 +4,9 @@ import pytest
 import time
 import json
 from selenium import webdriver
+from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
 
@@ -78,13 +80,13 @@ class Test_02_Exemption_from_validation_enforce:
     self.driver.find_element(By.ID, "label-pmq1").click()
     time.sleep(0.5)
     self.driver.execute_script("//SETDESC:Assert alert displayed")
-    self.driver.find_element(By.XPATH, "//div[contains(@class,'simpleDialog') and contains(text(),'value you provided') and contains(@style,'display')]").send_keys("SAVESCREENSHOT")
-    assert len(self.driver.find_elements(By.XPATH, "//div[contains(@class,'simpleDialog') and contains(text(),'value you provided') and contains(@style,'display')]")) > 0
-    self.driver.find_element(By.XPATH, "//div[contains(@class,'simpleDialog') and contains(text(),'value you provided')]/..//button[contains(@class,'close-button')]").click()
+    self.driver.find_element(By.XPATH, "//div[contains(@class,'simpleDialog') and (contains(text(),'value you provided') or contains(text(),'value is outside the suggested range')) and contains(@style,'display')]").send_keys("SAVESCREENSHOT")
+    assert len(self.driver.find_elements(By.XPATH, "//div[contains(@class,'simpleDialog') and (contains(text(),'value you provided') or contains(text(),'value is outside the suggested range')) and contains(@style,'display')]")) > 0
+    self.driver.find_element(By.XPATH, "//div[contains(@class,'simpleDialog') and (contains(text(),'value you provided') or contains(text(),'value is outside the suggested range'))]/..//button[contains(@class,'close-button')]").click()
     self.driver.find_element(By.ID, "label-pmq1").click()
     time.sleep(0.5)
     self.driver.execute_script("//SAVEDESC:Assert no alert")
-    assert len(self.driver.find_elements(By.XPATH, "//div[contains(@class,'simpleDialog') and contains(text(),'value you provided') and contains(@style,'display')]")) == 0
+    assert len(self.driver.find_elements(By.XPATH, "//div[contains(@class,'simpleDialog') and (contains(text(),'value you provided') or contains(text(),'value is outside the suggested range')) and contains(@style,'display')]")) == 0
     self.driver.execute_script("//SAVEDESC:Go back to previous page")
     self.driver.execute_script("window.history.back()")
     WebDriverWait(self.driver, 30).until(expected_conditions.presence_of_element_located((By.ID, "south")))

@@ -1588,7 +1588,7 @@
         },
         {
           "command": "type",
-          "target": "xpath=//div[contains(@class,'simpleDialog') and contains(text(),'value you provided')]",
+          "target": "xpath=//div[contains(@class,'simpleDialog') and (contains(text(),'value you provided') or contains(text(),'value in the allowed range'))]",
           "value": "SAVESCREENSHOT",
           "id": "71c49773-8c5b-44fa-88eb-23e6a6b92371"
         },
@@ -1596,7 +1596,7 @@
           "id": "cb098fc6-fef0-4d08-a90c-6f9eeb365679",
           "comment": "",
           "command": "assertElementPresent",
-          "target": "xpath=//div[contains(@class,'simpleDialog') and contains(text(),'value you provided')]",
+          "target": "xpath=//div[contains(@class,'simpleDialog') and (contains(text(),'value you provided') or contains(text(),'value in the allowed range'))]",
           "targets": [],
           "value": ""
         },
@@ -1604,7 +1604,7 @@
           "id": "c250fd2b-7400-412a-a26e-8dc17f81bcc8",
           "comment": "",
           "command": "click",
-          "target": "xpath=//div[contains(@class,'simpleDialog') and contains(text(),'value you provided')]/..//button[contains(@class,'close-button')]",
+          "target": "xpath=//div[contains(@class,'simpleDialog') and (contains(text(),'value you provided') or contains(text(),'value in the allowed range'))]/..//button[contains(@class,'close-button')]",
           "targets": [],
           "value": ""
         },
@@ -1630,7 +1630,7 @@
         },
         {
           "command": "type",
-          "target": "xpath=//div[contains(@class,'simpleDialog') and contains(text(),'value you provided')]",
+          "target": "xpath=//div[contains(@class,'simpleDialog') and (contains(text(),'value you provided') or contains(text(),'value in the allowed range'))]",
           "value": "SAVESCREENSHOT",
           "id": "02bdaa64-8376-4cce-890b-9ed3cd04f1a0"
         },
@@ -1638,7 +1638,7 @@
           "id": "2ea1fc1c-f3c0-4027-b3aa-08a4d7654f35",
           "comment": "",
           "command": "assertElementPresent",
-          "target": "xpath=//div[contains(@class,'simpleDialog') and contains(text(),'value you provided')]",
+          "target": "xpath=//div[contains(@class,'simpleDialog') and (contains(text(),'value you provided') or contains(text(),'value in the allowed range'))]",
           "targets": [],
           "value": ""
         },
@@ -1646,7 +1646,7 @@
           "id": "62a2eb51-ab77-4974-aa7b-6f26d00a4f65",
           "comment": "",
           "command": "click",
-          "target": "xpath=//div[contains(@class,'simpleDialog') and contains(text(),'value you provided')]/..//button[contains(@class,'close-button')]",
+          "target": "xpath=//div[contains(@class,'simpleDialog') and (contains(text(),'value you provided') or contains(text(),'value in the allowed range'))]/..//button[contains(@class,'close-button')]",
           "targets": [],
           "value": ""
         },
@@ -2178,7 +2178,7 @@
         },
         {
           "command": "type",
-          "target": "xpath=//div[contains(@class,'simpleDialog') and contains(text(),'value you provided') and contains(@style,'display')]",
+          "target": "xpath=//div[contains(@class,'simpleDialog') and (contains(text(),'value you provided') or contains(text(),'value is outside the suggested range')) and contains(@style,'display')]",
           "value": "SAVESCREENSHOT",
           "id": "2380e0d6-11c5-4496-a5c3-0e83437cb2c9"
         },
@@ -2186,7 +2186,7 @@
           "id": "e0a385ea-910d-4466-bf69-64a282c978b4",
           "comment": "",
           "command": "assertElementPresent",
-          "target": "xpath=//div[contains(@class,'simpleDialog') and contains(text(),'value you provided') and contains(@style,'display')]",
+          "target": "xpath=//div[contains(@class,'simpleDialog') and (contains(text(),'value you provided') or contains(text(),'value is outside the suggested range')) and contains(@style,'display')]",
           "targets": [],
           "value": ""
         },
@@ -2194,7 +2194,7 @@
           "id": "484aaee0-d42f-44da-822b-da661819439e",
           "comment": "",
           "command": "click",
-          "target": "xpath=//div[contains(@class,'simpleDialog') and contains(text(),'value you provided')]/..//button[contains(@class,'close-button')]",
+          "target": "xpath=//div[contains(@class,'simpleDialog') and (contains(text(),'value you provided') or contains(text(),'value is outside the suggested range'))]/..//button[contains(@class,'close-button')]",
           "targets": [],
           "value": ""
         },
@@ -2224,7 +2224,7 @@
           "id": "c6d035c2-3973-4660-98a8-d1ffd675e47a",
           "comment": "",
           "command": "assertElementNotPresent",
-          "target": "xpath=//div[contains(@class,'simpleDialog') and contains(text(),'value you provided') and contains(@style,'display')]",
+          "target": "xpath=//div[contains(@class,'simpleDialog') and (contains(text(),'value you provided') or contains(text(),'value is outside the suggested range')) and contains(@style,'display')]",
           "targets": [],
           "value": ""
         },
